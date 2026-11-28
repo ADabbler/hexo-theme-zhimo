@@ -1,0 +1,190 @@
+.page-header {
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+}
+
+.text-button {
+  --button-height: 3rem;
+  --button-mark-width: 1.8rem;
+
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: var(--button-mark-width);
+  align-items: center;
+  min-height: var(--button-height);
+  appearance: none;
+  color: var(--color-bg);
+  background: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-press);
+  overflow: hidden;
+}
+
+.text-button .button-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-md);
+  text-align: center;
+}
+
+.text-button .button-mark {
+  height: 100%;
+  min-height: var(--button-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+}
+
+.text-button .button-mark .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.text-button.secondary {
+  color: var(--color-text);
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border);
+}
+
+.text-button.secondary .button-mark {
+  color: var(--color-bg);
+  background: var(--color-primary);
+}
+
+.text-button:hover {
+  color: var(--color-bg);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 28px
+    color-mix(in srgb, var(--color-primary) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+.post-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  letter-spacing: -0.005em;
+}
+
+.post-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.post-title a:hover {
+  color: var(--color-primary);
+}
+
+.post-excerpt {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-text-soft);
+  line-height: 1.75;
+}
+
+.reading-time {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  color: var(--color-text);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-press);
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.post-card:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-3px);
+}
+
+.post-card:hover::before {
+  transform: scaleX(1);
+}
+
+.post-card .post-title {
+  font-size: 1.05rem;
+}
+
+.post-card .post-excerpt {
+  flex: 1 1 auto;
+  font-size: 0.95rem;
+}
+
+.card-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.post-card .reading-time {
+  margin-top: auto;
+  padding-top: var(--space-xs);
+}
+
+.text-button:active,
+.post-card:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  .text-button {
+    width: 100%;
+  }
+
+  .post-card {
+    padding: var(--space-md);
+  }
+}

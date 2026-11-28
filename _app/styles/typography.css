@@ -47,8 +47,7 @@ a:hover {
   color: var(--color-primary);
 }
 
-.post-content a,
-.page-body a,
+.prose a,
 .footer-credit a,
 .footer-record,
 .footer-record:visited {
@@ -63,8 +62,7 @@ a:hover {
     background-size var(--duration-base) var(--ease-standard);
 }
 
-.post-content a:hover,
-.page-body a:hover,
+.prose a:hover,
 .footer-credit a:hover,
 .footer-record:hover {
   background-size:
@@ -146,27 +144,4 @@ hr {
   margin: var(--space-2xl) 0;
   border: 0;
   background: var(--color-border-soft);
-}
-
-.post-content hr,
-.page-body hr {
-  position: relative;
-  width: min(16rem, 62%);
-  margin-right: auto;
-  margin-left: auto;
-  overflow: visible;
-  background: var(--color-border);
-}
-
-.post-content hr::after,
-.page-body hr::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.45rem;
-  height: 0.45rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-primary);
-  transform: translate(-50%, -50%) rotate(45deg);
 }

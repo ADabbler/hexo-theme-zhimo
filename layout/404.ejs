@@ -16,18 +16,18 @@ const searchEnabled = theme.search && theme.search.enable;
 
       <div class="notfound-actions">
         <a class="text-button" href="<%= homeHref %>">
-          <span><%= __('notfound.home') %></span>
+          <span class="button-label"><%= __('notfound.home') %></span>
           <span class="button-mark" aria-hidden="true">/</span>
         </a>
         <% if (archivesPath) { %>
         <a class="text-button secondary" href="<%= url_for(archivesPath) %>">
-          <span><%= __('notfound.archives') %></span>
+          <span class="button-label"><%= __('notfound.archives') %></span>
           <span class="button-mark" aria-hidden="true">/</span>
         </a>
         <% } %>
         <% if (searchEnabled) { %>
         <button class="text-button secondary" type="button" data-search-trigger>
-          <span><%= __('notfound.search') %></span>
+          <span class="button-label"><%= __('notfound.search') %></span>
           <span class="button-mark" aria-hidden="true">/</span>
         </button>
         <% } %>

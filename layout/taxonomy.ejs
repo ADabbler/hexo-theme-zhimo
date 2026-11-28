@@ -1,21 +1,17 @@
-<div class="tag-page">
-  <%
-  const currentLang = page_lang(page);
-  const posts = page.posts.toArray();
-  %>
+<%
+const taxonomy = page.listing.kind;
+const currentLang = page_lang(page);
+%>
+<div class="<%= taxonomy %>-page">
   <header class="page-header reveal-item">
-    <h1 class="page-title"><%= __('tag.title') %>: <%= page.tag %></h1>
-    <p class="tag-total"><%= __('archive.total', page.total_posts) %></p>
+    <h1 class="page-title"><%= __(`${taxonomy}.title`) %>: <%= page[taxonomy] %></h1>
+    <p class="<%= taxonomy %>-total"><%= __('archive.total', page.total_posts) %></p>
   </header>
 
-  <% if (posts.length === 0) { %>
-  <%- partial('_partial/listing-empty') %>
-  <% } else { %>
   <div class="post-list reveal-item">
-    <% posts.forEach(post => { %>
-    <%
-    const category = first_category(post);
-    const postSummary = post_list_summary(post);
+    <% page.posts.forEach(post => {
+      const category = taxonomy === 'tag' ? first_category(post) : null;
+      const postSummary = post_list_summary(post);
     %>
     <article class="post-item">
       <time class="post-date" datetime="<%= post.date.toISOString() %>">
@@ -39,6 +35,5 @@
     </article>
     <% }); %>
   </div>
-  <% } %>
   <%- partial('_partial/pagination') %>
 </div>

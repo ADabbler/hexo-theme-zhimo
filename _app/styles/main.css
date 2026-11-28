@@ -11,9 +11,11 @@
   reset,
   typography,
   layout-shell,
+  components,
   header,
   footer,
   home,
+  prose,
   post,
   archive-taxonomy,
   pagination,
@@ -31,6 +33,7 @@
 @import "./reset.css" layer(reset);
 @import "./typography.css" layer(typography);
 @import "./layout-shell.css" layer(layout-shell);
+@import "./components.css" layer(components);
 @import "./header.css" layer(header);
 @import "./footer.css" layer(footer);
 @import "./home.css" layer(home);
@@ -48,9 +51,9 @@
    so narrower breakpoints win where selectors overlap. */
 @import "./responsive/max-1280.css" layer(responsive);
 @import "./responsive/max-980.css" layer(responsive);
+@import "./prose.css";
 @import "./responsive/max-760.css" layer(responsive);
 @import "./responsive/max-480.css" layer(responsive);
-@import "./responsive/max-360.css" layer(responsive);
 
 /* Print stays the final cascade slot. */
 @import "./print.css" layer(print);

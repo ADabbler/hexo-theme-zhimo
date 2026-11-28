@@ -50,7 +50,7 @@ pnpm install
 ## 修改规则
 
 - 修改 `_app/` 源码后重新构建，生成的 `source/js/` 和打包 CSS 不入库。
-- 新 CSS 层与 import 在 `_app/styles/main.css` 中登记。响应式文件按 `max-width` 从大到小导入，使窄断点覆盖宽断点。
+- 在 `_app/styles/components.css` 中定义跨页面的组件基础样式，在各页面的样式文件中定义局部变体。CSS 层与导入顺序在 `_app/styles/main.css` 中登记，响应式文件按 `max-width` 从大到小导入，使窄断点覆盖宽断点。
 - 全站断点集中在 `responsive/`，组件自己的媒体查询可留在组件文件中。
 - 可选集成的样式和脚本独立于主入口。
 - 界面文案写入两份语言文件，中英文文档同步更新。

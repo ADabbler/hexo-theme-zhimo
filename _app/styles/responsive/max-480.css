@@ -45,7 +45,6 @@
     padding: 0 var(--space-md);
   }
 
-  .post-card,
   .friends-empty,
   .friends-apply,
   .friend-card {
@@ -69,14 +68,6 @@
     margin-top: var(--space-md);
     font-size: 0.96rem;
     line-height: 1.65;
-  }
-
-  .cover-actions {
-    margin-top: 1.2rem;
-  }
-
-  .cover-actions .text-button {
-    grid-template-columns: minmax(0, 1fr) 2.1rem;
   }
 
   .ledger-feature {
@@ -146,13 +137,8 @@
     padding: var(--space-lg);
   }
 
-  .cover-actions,
-  .notfound-actions,
-  .text-button {
-    width: 100%;
-  }
-
   .notfound-actions {
+    width: 100%;
     grid-template-columns: 1fr;
   }
 
@@ -160,17 +146,12 @@
     grid-column: auto;
   }
 
-  .text-button {
-    grid-template-columns: minmax(0, 1fr) 1.8rem;
-  }
-
   .friends-apply .text-button {
     width: fit-content;
     max-width: 100%;
-    grid-template-columns: auto 1.8rem;
   }
 
-  .friends-apply .text-button span:first-child {
+  .friends-apply .text-button .button-label {
     padding: 0 var(--space-sm);
     white-space: nowrap;
   }

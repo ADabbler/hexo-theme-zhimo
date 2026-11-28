@@ -43,13 +43,13 @@ const latestPost = latestPostItem ? latestPostItem.post : null;
         <div class="cover-actions">
           <% if (archivesPath) { %>
           <a href="<%= url_for(archivesPath) %>" class="text-button">
-            <span><%= __('home.all_articles') %></span>
+            <span class="button-label"><%= __('home.all_articles') %></span>
             <span class="button-mark" aria-hidden="true">+</span>
           </a>
           <% } %>
           <% if (theme.search && theme.search.enable) { %>
           <button type="button" class="text-button secondary cover-search-action" data-search-trigger>
-            <span><%= __('search.button') %></span>
+            <span class="button-label"><%= __('search.button') %></span>
             <span class="button-mark" aria-hidden="true">
               <svg class="icon"><use href="#icon-search"></use></svg>
             </span>

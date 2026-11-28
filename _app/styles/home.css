@@ -230,73 +230,45 @@
   gap: var(--space-sm);
 }
 
-.text-button {
-  display: inline-grid;
-  grid-template-columns: auto 1.8rem;
-  align-items: center;
-  min-height: 3rem;
-  appearance: none;
-  color: var(--color-bg);
-  background: var(--color-text);
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius-lg);
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-press);
-  overflow: hidden;
+@media (max-width: 760px) {
+  .cover-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.35rem;
+  }
+
+  .cover-actions > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .cover-actions .text-button {
+    --button-height: 3.05rem;
+    --button-mark-width: 2.05rem;
+
+    width: 100%;
+  }
 }
 
-.text-button span:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--space-md);
-  text-align: center;
+@media (max-width: 480px) {
+  .cover-actions {
+    width: 100%;
+    margin-top: 1.2rem;
+  }
+
+  .cover-actions .text-button {
+    --button-mark-width: 2.1rem;
+  }
 }
 
-.text-button .button-mark {
-  height: 100%;
-  min-height: 3rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text);
-  background: var(--color-bg);
-  border-left: 1px solid var(--color-border);
-  font-family: var(--font-mono);
-}
+@media (max-width: 360px) {
+  .cover-actions {
+    grid-template-columns: 1fr;
+  }
 
-.text-button .button-mark .icon {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-
-.text-button.secondary {
-  color: var(--color-text);
-  background: var(--color-bg-elevated);
-  border-color: var(--color-border);
-}
-
-.text-button.secondary .button-mark {
-  color: var(--color-bg);
-  background: var(--color-primary);
-}
-
-.text-button:hover {
-  color: var(--color-bg);
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  box-shadow: 0 14px 28px
-    color-mix(in srgb, var(--color-primary) 18%, transparent);
-  transform: translateY(-1px);
+  .cover-actions .text-button {
+    --button-height: 3rem;
+  }
 }
 
 .cover-ledger {
@@ -529,79 +501,10 @@
   justify-content: start;
 }
 
-.post-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-lg);
-  color: var(--color-text);
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-soft);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-press);
-}
-
 .featured-grid .post-card:first-child {
   background:
     linear-gradient(135deg, var(--color-wash-warm), transparent 58%),
     var(--color-bg-elevated);
-}
-
-.post-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform var(--duration-base) var(--ease-standard);
-}
-
-.post-card:hover {
-  border-color: var(--color-border);
-  box-shadow: var(--shadow-float);
-  transform: translateY(-3px);
-}
-
-.post-card:hover::before {
-  transform: scaleX(1);
-}
-
-.post-card .post-title {
-  font-size: 1.05rem;
-}
-
-.post-card .post-excerpt {
-  flex: 1 1 auto;
-  font-size: 0.95rem;
-}
-
-.card-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-md);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-
-.reading-time {
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.post-card .reading-time {
-  margin-top: auto;
-  padding-top: var(--space-xs);
 }
 
 @media (min-width: 981px) {

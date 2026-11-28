@@ -12,10 +12,14 @@ const canBrowse = browsePath && normalize_route_path(browsePath) !== normalize_r
   <% if (otherLanguage || canBrowse) { %>
   <div class="listing-empty-actions">
     <% if (otherLanguage) { %>
-    <a class="text-button" href="<%= href_for_path(language_path(page, otherLanguage)) %>"><%= __('listing.empty_other_language', language_long_label(otherLanguage)) %></a>
+    <a class="text-button" href="<%= href_for_path(language_path(page, otherLanguage)) %>">
+      <span class="button-label"><%= __('listing.empty_other_language', language_long_label(otherLanguage)) %></span>
+    </a>
     <% } %>
     <% if (canBrowse) { %>
-    <a class="text-button<%= otherLanguage ? ' secondary' : '' %>" href="<%= url_for(browsePath) %>"><%= __('listing.empty_browse') %></a>
+    <a class="text-button<%= otherLanguage ? ' secondary' : '' %>" href="<%= url_for(browsePath) %>">
+      <span class="button-label"><%= __('listing.empty_browse') %></span>
+    </a>
     <% } %>
   </div>
   <% } %>

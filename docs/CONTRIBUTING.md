@@ -50,7 +50,7 @@ Server-side modules use CommonJS JavaScript. Browser TypeScript is built as ESM.
 ## Editing rules
 
 - Edit `_app/` sources, then rebuild. Generated `source/js/` and bundled CSS are not tracked.
-- Declare new CSS layers and imports in `_app/styles/main.css`. Import responsive files from the largest `max-width` to the smallest, so narrower rules win.
+- Define base styles for components used across pages in `_app/styles/components.css`. Define local variants in the relevant page stylesheet. Declare CSS layers and imports in `_app/styles/main.css`, with responsive files ordered from the largest `max-width` to the smallest so narrower rules win.
 - Keep site-wide breakpoints under `responsive/`, while local component queries can stay with their component.
 - Keep optional integration styles and scripts separate from the main entries.
 - Put UI text in both language files, and update the English and Chinese documentation together.

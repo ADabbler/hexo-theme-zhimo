@@ -200,10 +200,7 @@
 .nav-toggle:active,
 .search-close:active,
 .section-action:active,
-.social-link:active,
-.text-button:active,
-.post-card:active,
-.friend-card:active {
+.social-link:active {
   transform: scale(0.98);
 }
 .icon {

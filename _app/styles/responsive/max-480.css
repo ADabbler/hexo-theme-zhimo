@@ -95,7 +95,7 @@
   }
 
   .post-content figure.highlight,
-  .post-content > pre {
+  .post-content pre:not(:where(figure.highlight pre)) {
     --code-copy-width: 2.85rem;
     --code-gutter-width: 2.35rem;
   }

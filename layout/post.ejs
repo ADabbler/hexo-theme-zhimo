@@ -60,7 +60,7 @@ const related = related_posts(page);
   <footer class="post-tags reveal-item">
     <span class="post-tags-label"><%= __('tag.title') %></span>
     <% page.tags.each(tag => { %>
-    <a href="<%= url_for(localized_path(tag.path, currentLang)) %>" class="tag">#<%= tag.name %></a>
+    <a href="<%= url_for(localized_path(tag.path, currentLang)) %>" class="post-tag">#<%= tag.name %></a>
     <% }); %>
   </footer>
   <% } %>

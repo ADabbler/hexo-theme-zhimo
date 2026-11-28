@@ -92,6 +92,6 @@ window.ZhiMoSearch = <%- serializeForInlineScript(searchConfig) %>;
 <script type="module" src="<%= versioned_asset('js/search.js') %>"></script>
 <% } %>
 
-<% if (is_post() && theme.highlight && theme.highlight.copy_button) { %>
-<script type="module" src="<%= versioned_asset('js/highlight.js') %>"></script>
+<% if (is_post()) { %>
+<script type="module" src="<%= versioned_asset('js/highlight.js') %>" data-copy-code="<%= Boolean(theme.highlight?.copy_button) %>"></script>
 <% } %>

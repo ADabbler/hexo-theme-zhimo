@@ -5,6 +5,7 @@ const RESET_DELAY = 2000;
 const HIDDEN_TEXTAREA_TOP = '-9999px';
 const SCROLLBAR_HIDE_DELAY = 900;
 const LANGUAGE_CLASS_PATTERN = /^lang(uage)?-/;
+const STANDALONE_BLOCK_SELECTOR = '.post-content pre:not(:where(figure.highlight pre))';
 const COPY_BUTTON_HTML =
   '<svg class="icon icon-copy" aria-hidden="true"><use href="#icon-copy"></use></svg><svg class="icon icon-check" aria-hidden="true"><use href="#icon-check"></use></svg><span class="copy-code-text"></span>';
 
@@ -16,64 +17,52 @@ const STATE_TEXT: Record<CopyState, string> = {
   failed: translate(i18n.copyFailed, 'Copy failed'),
 };
 
-function getCodeBlocks(): Array<HTMLElement> {
-  const figures = Array.from(document.querySelectorAll<HTMLElement>('figure.highlight'));
-  const standalonePres = Array.from(document.querySelectorAll<HTMLElement>('pre'))
-    .filter((block) => !block.closest('figure.highlight'));
-  return [...figures, ...standalonePres];
+function labelCodeBlock(block: HTMLElement, language: string): void {
+  block.querySelector('.gutter')?.setAttribute('aria-hidden', 'true');
+  block.setAttribute('aria-label', language ? `${language} code block` : 'Code block');
+  if (!language) return;
+
+  const label = document.createElement('span');
+  label.className = 'code-lang';
+  label.textContent = `[ ${language} ]`;
+  block.appendChild(label);
 }
 
-function initCopyButtons(): void {
-  const blocks = getCodeBlocks();
-  if (!blocks.length) return;
+function addCopyButton(block: HTMLElement, language: string): void {
+  if (!block.hasAttribute('tabindex')) block.tabIndex = 0;
 
-  blocks.forEach((block) => {
-    if (block.querySelector(':scope > .copy-code-btn')) return;
-    if (!block.hasAttribute('tabindex')) block.tabIndex = 0;
+  const button = document.createElement('button');
+  button.className = 'copy-code-btn';
+  button.type = 'button';
+  button.setAttribute('aria-live', 'polite');
+  button.innerHTML = COPY_BUTTON_HTML;
+  setButtonState(button, 'idle', language);
 
-    const language = normalizeLanguage(getLanguage(block));
-    const gutter = block.querySelector('.gutter');
-    if (gutter) gutter.setAttribute('aria-hidden', 'true');
+  let resetTimer = 0;
+  button.addEventListener('click', async () => {
+    const text = getCodeText(block);
+    if (!text) return;
 
-    block.setAttribute('aria-label', language ? `${language} code block` : 'Code block');
-    if (language && !block.querySelector(':scope > .code-lang')) {
-      const label = document.createElement('span');
-      label.className = 'code-lang';
-      label.textContent = `[ ${language} ]`;
-      block.appendChild(label);
+    window.clearTimeout(resetTimer);
+
+    try {
+      await copyText(text);
+      setButtonState(button, 'copied', language);
+    } catch (err) {
+      console.error('Copy failed:', err);
+      setButtonState(button, 'failed', language);
     }
 
-    const button = document.createElement('button');
-    button.className = 'copy-code-btn';
-    button.type = 'button';
-    button.setAttribute('aria-live', 'polite');
-    button.innerHTML = COPY_BUTTON_HTML;
-    setButtonState(button, 'idle', language);
-
-    let resetTimer = 0;
-    button.addEventListener('click', async () => {
-      const text = getCodeText(block);
-      if (!text) return;
-
-      window.clearTimeout(resetTimer);
-
-      try {
-        await copyText(text);
-        setButtonState(button, 'copied', language);
-      } catch (err) {
-        console.error('Copy failed:', err);
-        setButtonState(button, 'failed', language);
-      }
-
-      resetTimer = window.setTimeout(() => setButtonState(button, 'idle', language), RESET_DELAY);
-    });
-
-    block.appendChild(button);
+    resetTimer = window.setTimeout(() => setButtonState(button, 'idle', language), RESET_DELAY);
   });
+
+  block.appendChild(button);
 }
 
 function initCodeScrollbars(): void {
-  const scrollers = getCodeScrollers();
+  const scrollers = document.querySelectorAll<HTMLElement>(
+    `.post-content figure.highlight .code, ${STANDALONE_BLOCK_SELECTOR} code`,
+  );
   if (!scrollers.length) return;
 
   const refreshScrollableStates = () => scrollers.forEach(updateScrollableState);
@@ -83,12 +72,6 @@ function initCodeScrollbars(): void {
 
   const observer = new ResizeObserver(refreshScrollableStates);
   scrollers.forEach((scroller) => observer.observe(scroller));
-}
-
-function getCodeScrollers(): Array<HTMLElement> {
-  const highlighted = Array.from(document.querySelectorAll<HTMLElement>('figure.highlight .code'));
-  const standalone = Array.from(document.querySelectorAll<HTMLElement>('.post-content > pre code'));
-  return [...highlighted, ...standalone];
 }
 
 function initCodeScroller(scroller: HTMLElement): void {
@@ -219,8 +202,18 @@ function addCopyIcons(): void {
 }
 
 function init(): void {
-  addCopyIcons();
-  initCopyButtons();
+  const blocks = document.querySelectorAll<HTMLElement>(
+    `.post-content figure.highlight, ${STANDALONE_BLOCK_SELECTOR}`,
+  );
+  const copyEnabled = document.querySelector('script[data-copy-code="true"]') !== null;
+  if (copyEnabled && blocks.length) addCopyIcons();
+
+  blocks.forEach((block) => {
+    const language = normalizeLanguage(getLanguage(block));
+    labelCodeBlock(block, language);
+    if (copyEnabled) addCopyButton(block, language);
+  });
+
   initCodeScrollbars();
 }
 

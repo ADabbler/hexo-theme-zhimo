@@ -421,7 +421,7 @@
 }
 
 .post-content figure.highlight,
-.post-content > pre {
+.post-content pre:not(:where(figure.highlight pre)) {
   --code-bar-height: 2.25rem;
   --code-copy-width: 4.45rem;
   --code-gutter-width: 2.6rem;
@@ -479,12 +479,12 @@
 }
 
 [data-theme="dark"] .post-content figure.highlight,
-[data-theme="dark"] .post-content > pre {
+[data-theme="dark"] .post-content pre:not(:where(figure.highlight pre)) {
   color-scheme: dark;
 }
 
 .post-content figure.highlight::before,
-.post-content > pre::before {
+.post-content pre:not(:where(figure.highlight pre))::before {
   content: "";
   position: absolute;
   top: calc((var(--code-bar-height) - var(--code-dot-size)) / 2);
@@ -501,7 +501,7 @@
 }
 
 .post-content figure.highlight::after,
-.post-content > pre::after {
+.post-content pre:not(:where(figure.highlight pre))::after {
   content: "";
   position: absolute;
   top: var(--code-bar-height);
@@ -581,8 +581,10 @@
   color-scheme: inherit;
 }
 
-.post-content > pre {
-  padding: 0;
+.post-content pre:not(:where(figure.highlight pre, :has(code))) {
+  padding: calc(var(--code-bar-height) + var(--code-content-gap))
+    var(--space-lg) var(--code-content-gap);
+  overflow-x: auto;
 }
 
 .post-content figure.highlight .gutter pre {
@@ -620,10 +622,8 @@
   border: 0;
 }
 
-.post-content > pre code {
+.post-content pre:not(:where(figure.highlight pre)) code {
   display: block;
-  width: max-content;
-  min-width: 100%;
   padding: calc(var(--code-bar-height) + var(--code-content-gap))
     var(--space-lg) var(--code-content-gap);
   overflow-x: auto;
@@ -635,34 +635,34 @@
 }
 
 .post-content figure.highlight .code.has-scroll-x,
-.post-content > pre code.has-scroll-x {
+.post-content pre:not(:where(figure.highlight pre)) code.has-scroll-x {
   scrollbar-color: var(--code-scrollbar-ready) transparent;
 }
 
 .post-content figure.highlight .code:hover,
-.post-content > pre code:hover,
+.post-content pre:not(:where(figure.highlight pre)) code:hover,
 .post-content figure.highlight .code:focus-visible,
-.post-content > pre code:focus-visible {
+.post-content pre:not(:where(figure.highlight pre)) code:focus-visible {
   scrollbar-color: var(--code-scrollbar-hover) transparent;
 }
 
 .post-content figure.highlight .code.is-scrolling-x,
-.post-content > pre code.is-scrolling-x {
+.post-content pre:not(:where(figure.highlight pre)) code.is-scrolling-x {
   scrollbar-color: var(--code-scrollbar-active) transparent;
 }
 
 .post-content figure.highlight .code::-webkit-scrollbar,
-.post-content > pre code::-webkit-scrollbar {
+.post-content pre:not(:where(figure.highlight pre)) code::-webkit-scrollbar {
   height: 0.48rem;
 }
 
 .post-content figure.highlight .code::-webkit-scrollbar-track,
-.post-content > pre code::-webkit-scrollbar-track {
+.post-content pre:not(:where(figure.highlight pre)) code::-webkit-scrollbar-track {
   background: transparent;
 }
 
 .post-content figure.highlight .code::-webkit-scrollbar-thumb,
-.post-content > pre code::-webkit-scrollbar-thumb {
+.post-content pre:not(:where(figure.highlight pre)) code::-webkit-scrollbar-thumb {
   background: var(--code-scrollbar-thumb-rest);
   border: 2px solid transparent;
   border-radius: 999px;
@@ -671,20 +671,22 @@
 
 .post-content figure.highlight .code:hover::-webkit-scrollbar-thumb,
 .post-content figure.highlight .code:focus-visible::-webkit-scrollbar-thumb,
-.post-content > pre code:hover::-webkit-scrollbar-thumb,
-.post-content > pre code:focus-visible::-webkit-scrollbar-thumb {
+.post-content pre:not(:where(figure.highlight pre)) code:hover::-webkit-scrollbar-thumb,
+.post-content pre:not(:where(figure.highlight pre)) code:focus-visible::-webkit-scrollbar-thumb {
   background-color: var(--code-scrollbar-hover);
 }
 
 .post-content figure.highlight .code.is-scrolling-x::-webkit-scrollbar-thumb,
-.post-content > pre code.is-scrolling-x::-webkit-scrollbar-thumb {
+.post-content pre:not(:where(figure.highlight pre)) code.is-scrolling-x::-webkit-scrollbar-thumb {
   background-color: var(--code-scrollbar-active);
 }
 
 .code-lang {
+  --code-label-offset: 0px;
+
   position: absolute;
   top: 0;
-  right: var(--code-copy-width);
+  right: var(--code-label-offset);
   z-index: 1;
   height: var(--code-bar-height);
   display: inline-flex;
@@ -696,6 +698,10 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   line-height: 1;
+}
+
+.code-lang:has(+ .copy-code-btn) {
+  --code-label-offset: var(--code-copy-width);
 }
 
 .copy-code-btn {
@@ -754,9 +760,9 @@
   display: block;
 }
 
-.post-content > pre:hover .copy-code-btn,
+.post-content pre:not(:where(figure.highlight pre)):hover .copy-code-btn,
 .post-content figure.highlight:hover .copy-code-btn,
-.post-content > pre:focus-within .copy-code-btn,
+.post-content pre:not(:where(figure.highlight pre)):focus-within .copy-code-btn,
 .post-content figure.highlight:focus-within .copy-code-btn,
 .copy-code-btn:focus-visible {
   opacity: 1;
@@ -787,7 +793,7 @@
 }
 
 .post-content figure.highlight:has(:focus-visible),
-.post-content > pre:has(:focus-visible) {
+.post-content pre:not(:where(figure.highlight pre)):has(:focus-visible) {
   border-color: var(--color-primary);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--color-primary) 16%, transparent),
@@ -800,40 +806,40 @@
   }
 
   .post-content figure.highlight .code,
-  .post-content > pre code {
+  .post-content pre:not(:where(figure.highlight pre)) code {
     scrollbar-color: transparent transparent;
     scrollbar-width: none;
   }
 
   .post-content figure.highlight .code.is-scrolling-x,
   .post-content figure.highlight .code:focus-visible,
-  .post-content > pre code.is-scrolling-x,
-  .post-content > pre code:focus-visible {
+  .post-content pre:not(:where(figure.highlight pre)) code.is-scrolling-x,
+  .post-content pre:not(:where(figure.highlight pre)) code:focus-visible {
     scrollbar-color: var(--code-scrollbar-touch-active) transparent;
     scrollbar-width: thin;
   }
 
   .post-content figure.highlight .code::-webkit-scrollbar,
-  .post-content > pre code::-webkit-scrollbar {
+  .post-content pre:not(:where(figure.highlight pre)) code::-webkit-scrollbar {
     height: 0;
   }
 
   .post-content figure.highlight .code.is-scrolling-x::-webkit-scrollbar,
   .post-content figure.highlight .code:focus-visible::-webkit-scrollbar,
-  .post-content > pre code.is-scrolling-x::-webkit-scrollbar,
-  .post-content > pre code:focus-visible::-webkit-scrollbar {
+  .post-content pre:not(:where(figure.highlight pre)) code.is-scrolling-x::-webkit-scrollbar,
+  .post-content pre:not(:where(figure.highlight pre)) code:focus-visible::-webkit-scrollbar {
     height: 0.42rem;
   }
 
   .post-content figure.highlight .code::-webkit-scrollbar-thumb,
-  .post-content > pre code::-webkit-scrollbar-thumb {
+  .post-content pre:not(:where(figure.highlight pre)) code::-webkit-scrollbar-thumb {
     background: transparent;
   }
 }
 
 @media (max-width: 640px) {
   .post-content figure.highlight,
-  .post-content > pre {
+  .post-content pre:not(:where(figure.highlight pre)) {
     --code-copy-width: 3rem;
     --code-gutter-width: 2.45rem;
 
@@ -841,13 +847,14 @@
   }
 
   .post-content figure.highlight .code pre,
-  .post-content > pre code {
+  .post-content pre:not(:where(figure.highlight pre)) code,
+  .post-content pre:not(:where(figure.highlight pre, :has(code))) {
     padding-right: var(--space-md);
     padding-left: var(--space-sm);
   }
 
   .code-lang {
-    max-width: calc(100% - 7.1rem);
+    max-width: calc(100% - 4.1rem - var(--code-label-offset));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -862,42 +869,42 @@
   }
 }
 
-.post-content .comment,
-.post-content .quote,
-.post-content .meta {
+.post-content pre .comment,
+.post-content pre .quote,
+.post-content pre .meta {
   color: var(--color-text-muted);
 }
 
-.post-content .keyword,
-.post-content .built_in,
-.post-content .selector-tag,
-.post-content .subst {
+.post-content pre .keyword,
+.post-content pre .built_in,
+.post-content pre .selector-tag,
+.post-content pre .subst {
   color: var(--color-primary);
 }
 
-.post-content .number,
-.post-content .literal,
-.post-content .variable,
-.post-content .template-variable,
-.post-content .attr,
-.post-content .attribute,
-.post-content .tag .attr {
+.post-content pre .number,
+.post-content pre .literal,
+.post-content pre .variable,
+.post-content pre .template-variable,
+.post-content pre .attr,
+.post-content pre .attribute,
+.post-content pre .tag .attr {
   color: var(--color-code-number);
 }
 
-.post-content .string,
-.post-content .doctag,
-.post-content .addition {
+.post-content pre .string,
+.post-content pre .doctag,
+.post-content pre .addition {
   color: var(--color-code-string);
 }
 
-.post-content .deletion {
+.post-content pre .deletion {
   color: var(--color-code-deleted);
 }
 
-.post-content .title,
-.post-content .section,
-.post-content .selector-id {
+.post-content pre .title,
+.post-content pre .section,
+.post-content pre .selector-id {
   color: var(--color-code-title);
 }
 
@@ -920,7 +927,7 @@
   text-transform: uppercase;
 }
 
-.tag {
+.post-tag {
   font-size: 0.82rem;
   line-height: 1.45;
 }

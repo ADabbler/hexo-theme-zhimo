@@ -3,6 +3,7 @@
 
 <%
 const currentLang = page_lang(page);
+const photoSwipe = photoswipe_assets();
 const siteTitle = config.title;
 const siteDescription = site_copy('description') || site_copy('subtitle') || config.description || '';
 const keywords = page.keywords || (page.tags && page.tags.map(t => t.name).join(', ')) || '';
@@ -57,6 +58,9 @@ const feedPath = feed_path(currentLang);
 const feedUrl = feedPath ? full_url_for(feedPath) : '';
 %>
 
+<% if (photoSwipe) { %>
+<link rel="stylesheet" href="<%= photoSwipe.vendorStyle %>">
+<% } %>
 <title><%= title %></title>
 <meta name="description" content="<%= metaDescription %>">
 <% if (keywords) { %>
@@ -137,11 +141,13 @@ const defaultAlternate = alternatePaths.length > 1
 <link rel="preload" href="<%= url_for('/fonts/JetBrainsMonoNL-Regular.woff2') %>" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="<%= versioned_asset('css/fonts.css') %>">
+<% if (loadSerifSc) { %>
 <link rel="stylesheet" href="<%= versioned_asset('css/fonts-serif-sc.css') %>">
+<% } %>
 <link rel="stylesheet" href="<%= versioned_asset('css/main.css') %>">
 <% if (obsidian_callout_enabled()) { %>
 <link rel="stylesheet" href="<%= versioned_asset('css/obsidian-callout.css') %>">
 <% } %>
-<% if (is_post() && photoswipe_enabled()) { %>
+<% if (photoSwipe) { %>
 <link rel="stylesheet" href="<%= versioned_asset('css/photoswipe.css') %>">
 <% } %>

@@ -7,7 +7,7 @@ const mainClass = `site-main${isHomePage ? ' site-main-home' : ''}`;
 %>
 <html lang="<%= documentLang %>" data-theme="auto">
 <head>
-  <%- partial('_partial/head') %>
+  <%- partial('_partial/head', { loadSerifSc: needs_serif_sc(body) }) %>
 </head>
 <body>
   <% if (theme.skip_link) { %>

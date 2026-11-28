@@ -1,7 +1,7 @@
 import type PhotoSwipe from 'photoswipe';
 import type { PhotoSwipeOptions, SlideData, ZoomLevelOption } from 'photoswipe';
 
-/** Passed through `window.ZhiMoPhotoSwipe` by `scripts/register-photoswipe.js`. */
+/** Passed through `window.ZhiMoPhotoSwipe` by `layout/_partial/scripts.ejs`. */
 interface PhotoSwipeConfig {
   modulePath: string;
   selector: string;
@@ -28,11 +28,8 @@ const ZOOMABLE_CLASS = 'photoswipe-zoomable-image';
 const FALLBACK_WIDTH = 1200;
 const FALLBACK_HEIGHT_RATIO = 0.625;
 
-const config = (window as unknown as { ZhiMoPhotoSwipe?: PhotoSwipeConfig }).ZhiMoPhotoSwipe;
-
-if (config) {
-  initPhotoSwipe(config);
-}
+const { ZhiMoPhotoSwipe } = window as typeof window & { ZhiMoPhotoSwipe: PhotoSwipeConfig };
+initPhotoSwipe(ZhiMoPhotoSwipe);
 
 function initPhotoSwipe(options: PhotoSwipeConfig): void {
   const excludeSelectors = filterValidSelectors(options.exclude);

@@ -59,7 +59,11 @@ window.ZhiMoI18n = <%- serializeForInlineScript(clientI18n) %>;
 <% if (obsidian_callout_enabled()) { %>
 <script type="module" src="<%= versioned_asset('js/obsidian-callout.js') %>"></script>
 <% } %>
-<% if (is_post() && photoswipe_enabled()) { %>
+<% const photoSwipe = photoswipe_assets(); %>
+<% if (photoSwipe) { %>
+<script>
+window.ZhiMoPhotoSwipe = <%- serializeForInlineScript(photoSwipe.config) %>;
+</script>
 <script type="module" src="<%= versioned_asset('js/photoswipe.js') %>"></script>
 <% } %>
 

@@ -24,6 +24,7 @@ const {
 const { getListings } = require('../lib/listings');
 const listings = getListings(hexo);
 const CJK_CHARACTER_PATTERN = /[一-龥぀-ゟ゠-ヿ가-힯]/g;
+const SERIF_SC_CHARACTER_PATTERN = /[\p{Script=Han}\u3000-\u33ff\ufe30-\ufe6f\uff00-\uffef]/u;
 const CJK_CHARS_PER_MINUTE = 500;
 const LATIN_WORDS_PER_MINUTE = 200;
 const DEFAULT_EXCERPT_LENGTH = 160;
@@ -575,11 +576,6 @@ function obsidianCalloutEnabled(ctx) {
   return Boolean(config && config.enabled);
 }
 
-function photoswipeEnabled(ctx) {
-  const config = ctx.config.photoswipe;
-  return Boolean(config && config.enabled);
-}
-
 hexo.extend.filter.register('post_permalink', function(data) {
   if (!data || typeof data !== 'object') return data;
 
@@ -592,7 +588,7 @@ hexo.extend.filter.register('after_generate', function() {
   if (obsidianCalloutEnabled(hexo)) {
     assets.push(...OBSIDIAN_CALLOUT_ASSETS);
   }
-  if (photoswipeEnabled(hexo)) {
+  if (hexo.config.photoswipe?.enabled === true) {
     assets.push(...PHOTOSWIPE_ASSETS);
   }
 
@@ -696,12 +692,19 @@ hexo.extend.helper.register('versioned_asset', function(assetPath) {
   return this.url_for(`/${versionedThemeAssetRoute(assetPath)}`);
 });
 
-hexo.extend.helper.register('obsidian_callout_enabled', function() {
-  return obsidianCalloutEnabled(hexo);
+hexo.extend.helper.register('needs_serif_sc', function(content) {
+  const text = stripHTML(content.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ''));
+  if (SERIF_SC_CHARACTER_PATTERN.test(text)) return true;
+
+  for (const [, hex, decimal] of text.matchAll(/&#(?:x([0-9a-f]+)|(\d+));?/gi)) {
+    const codePoint = hex ? parseInt(hex, 16) : Number(decimal);
+    if (codePoint <= 0x10ffff && SERIF_SC_CHARACTER_PATTERN.test(String.fromCodePoint(codePoint))) return true;
+  }
+  return false;
 });
 
-hexo.extend.helper.register('photoswipe_enabled', function() {
-  return photoswipeEnabled(hexo);
+hexo.extend.helper.register('obsidian_callout_enabled', function() {
+  return obsidianCalloutEnabled(hexo);
 });
 
 hexo.extend.helper.register('feed_path', function(lang) {

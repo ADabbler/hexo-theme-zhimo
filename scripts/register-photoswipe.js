@@ -18,7 +18,6 @@ const DEFAULT_EXCLUDE = [
   '[data-no-zoom]',
   '[data-no-photoswipe]'
 ];
-const THEME_ASSETS = ['css/photoswipe.css', 'js/photoswipe.js'];
 const VENDOR_ROUTES = {
   module: 'js/photoswipe/vendor.esm.min.js',
   style: 'css/photoswipe/vendor.css'
@@ -26,68 +25,53 @@ const VENDOR_ROUTES = {
 
 // Optional integration, configured by the site root `photoswipe` key.
 const config = hexo.config.photoswipe || {};
+const enabled = config.enabled === true;
+let assets;
 
-if (config.enabled === true) {
-  registerPhotoSwipe();
+if (enabled) {
+  hexo.extend.generator.register(GENERATOR_NAME, () => getAssets().routes);
 }
 
-function registerPhotoSwipe() {
-  warnOnMissingThemeAssets();
+hexo.extend.helper.register('photoswipe_assets', function() {
+  return enabled && this.is_post() ? getAssets().page : null;
+});
 
+function getAssets() {
+  if (assets) return assets;
   const vendor = resolveVendor();
-  if (!vendor) return;
+  const moduleAsset = buildAsset(VENDOR_ROUTES.module, fs.readFileSync(vendor.module));
+  const styleAsset = buildAsset(VENDOR_ROUTES.style, fs.readFileSync(vendor.style));
 
-  const assets = {
-    module: buildAsset(VENDOR_ROUTES.module, fs.readFileSync(vendor.module)),
-    style: buildAsset(VENDOR_ROUTES.style, fs.readFileSync(vendor.style))
+  assets = {
+    routes: [moduleAsset, styleAsset],
+    page: {
+      vendorStyle: rootUrl(styleAsset.path),
+      config: clientConfig(moduleAsset.path)
+    }
   };
-
-  hexo.extend.generator.register(GENERATOR_NAME, function() {
-    return Object.values(assets).map(asset => ({
-      path: asset.route,
-      data: asset.data
-    }));
-  });
-
-  // Injected at head_begin, so the vendor rules precede the theme stylesheet in
-  // the cascade.
-  hexo.extend.injector.register('head_begin', renderHeadTags(assets), 'post');
-}
-
-function warnOnMissingThemeAssets() {
-  THEME_ASSETS.forEach(asset => {
-    const sourcePath = path.join(hexo.theme_dir, 'source', asset);
-    if (fs.existsSync(sourcePath)) return;
-
-    hexo.log.warn(`[photoswipe] missing theme asset ${asset}; run the theme build before generating.`);
-  });
+  return assets;
 }
 
 function resolveVendor() {
   const siteRequire = createRequire(path.join(hexo.base_dir, 'package.json'));
-
+  let entry;
   try {
-    // The package exports map exposes the entry point but not the minified
-    // module subpath.
-    const moduleEntry = siteRequire.resolve(PACKAGE_NAME);
-
-    return {
-      module: path.join(path.dirname(moduleEntry), 'photoswipe.esm.min.js'),
-      style: siteRequire.resolve(`${PACKAGE_NAME}/dist/photoswipe.css`)
-    };
+    entry = siteRequire.resolve(PACKAGE_NAME);
   } catch (error) {
-    if (error && (error.code === 'MODULE_NOT_FOUND' || error.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')) {
-      hexo.log.warn('[photoswipe] photoswipe.enabled is true, but the photoswipe package is not installed.');
-      return null;
-    }
-
-    throw error;
+    if (error.code !== 'MODULE_NOT_FOUND') throw error;
+    throw new Error('[ZhiMo] Install photoswipe in the site when photoswipe.enabled is true.', { cause: error });
   }
+
+  // The package exports map exposes the entry point but not the minified module subpath.
+  return {
+    module: path.join(path.dirname(entry), 'photoswipe.esm.min.js'),
+    style: siteRequire.resolve(`${PACKAGE_NAME}/dist/photoswipe.css`)
+  };
 }
 
 function buildAsset(route, data) {
   return {
-    route: assetRouteWithHash(route, contentHash(data)),
+    path: assetRouteWithHash(route, contentHash(data)),
     data
   };
 }
@@ -110,22 +94,6 @@ function assetRouteWithHash(route, hash) {
 function rootUrl(route) {
   const root = String(hexo.config.root || '/').replace(/\/?$/, '/');
   return `${root}${String(route).replace(/^\/+/, '')}`;
-}
-
-function renderHeadTags(assets) {
-  return [
-    `<link rel="stylesheet" href="${rootUrl(assets.style.route)}">`,
-    `<script>window.ZhiMoPhotoSwipe=${serializeForInlineScript(clientConfig(assets.module.route))}</script>`
-  ].join('');
-}
-
-function serializeForInlineScript(value) {
-  return JSON.stringify(value)
-    .replace(/&/g, '\\u0026')
-    .replace(/</g, '\\u003c')
-    .replace(/>/g, '\\u003e')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
 }
 
 function clientConfig(moduleRoute) {

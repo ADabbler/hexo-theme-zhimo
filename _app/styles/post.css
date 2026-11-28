@@ -417,6 +417,7 @@
   pointer-events: auto;
   transform: translateY(0);
   visibility: visible;
+  transition-property: opacity, transform;
 }
 
 .post-content figure.highlight,

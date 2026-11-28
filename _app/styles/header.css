@@ -284,6 +284,7 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  transition-property: opacity, transform;
 }
 
 .lang-menu a,

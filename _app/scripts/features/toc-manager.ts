@@ -103,6 +103,7 @@ export const tocManager = {
     panel.className = 'mobile-toc-panel';
     panel.id = panelId;
     panel.setAttribute('aria-label', label);
+    panel.inert = true;
 
     const title = document.createElement('span');
     title.className = 'mobile-toc-title';
@@ -115,31 +116,32 @@ export const tocManager = {
       panel.appendChild(this.createMobileTocList(sourceList));
     }
 
-    root.appendChild(panel);
-    root.appendChild(toggle);
+    root.append(toggle, panel);
     document.body.appendChild(root);
 
-    const close = () => {
-      root.classList.remove('is-open');
-      setExpanded(toggle, false);
-    };
-    const togglePanel = () => {
-      const isOpen = !root.classList.contains('is-open');
+    const setOpen = (isOpen: boolean) => {
       root.classList.toggle('is-open', isOpen);
+      panel.inert = !isOpen;
       setExpanded(toggle, isOpen);
     };
 
-    toggle.addEventListener('click', togglePanel);
+    toggle.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
     panel.addEventListener('click', (event) => {
       if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
-        close();
+        setOpen(false);
       }
     });
     document.addEventListener('click', (event) => {
-      if (!(event.target instanceof Node) || !root.contains(event.target)) close();
+      if (!event.composedPath().includes(root)) setOpen(false);
     });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') close();
+    root.addEventListener('focusout', (event) => {
+      if (!(event.relatedTarget instanceof Node) || !root.contains(event.relatedTarget)) setOpen(false);
+    });
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !root.classList.contains('is-open')) return;
+      event.stopPropagation();
+      toggle.focus({ preventScroll: true });
+      setOpen(false);
     });
 
     const state = {
@@ -152,7 +154,7 @@ export const tocManager = {
     const applyVisibility = () => {
       const shouldShow = state.isCompactViewport && state.tocPassed;
       root.classList.toggle('is-visible', shouldShow);
-      if (!shouldShow) close();
+      if (!shouldShow) setOpen(false);
     };
     const syncMediaState = () => {
       state.isCompactViewport = isCompactViewport();

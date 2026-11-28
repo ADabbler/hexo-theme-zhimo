@@ -59,23 +59,32 @@ class SearchModal {
   private currentMatches: Array<{ item: SearchItem; score: number }> = [];
   private currentKeywords: string[] = [];
   private expanded = false;
-  private searchData: SearchItem[] | null = null;
+  private queryVersion = 0;
   private loadPromise: Promise<SearchItem[] | null> | null = null;
 
   open(): void {
     if (!this.overlay?.isConnected) this.create();
-    this.previousFocus = document.activeElement as HTMLElement | null;
-    this.overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    if (!this.overlay.classList.contains('active')) {
+      this.previousFocus = document.activeElement as HTMLElement | null;
+      this.overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
     this.input.focus();
   }
 
   close(): void {
+    this.queryVersion += 1;
     this.overlay.classList.remove('active');
     document.body.style.overflow = '';
     this.input.value = '';
     this.clearResults();
-    this.previousFocus?.focus();
+
+    const panel = this.previousFocus?.closest<HTMLElement>('.site-nav, .lang-menu, .mobile-toc-panel');
+    const returnFocus = panel && (panel.inert || !panel.getClientRects().length)
+      ? document.querySelector<HTMLButtonElement>(`button[aria-controls="${panel.id}"]`)
+      : this.previousFocus;
+    returnFocus?.focus();
   }
 
   private create(): void {
@@ -123,10 +132,13 @@ class SearchModal {
 
     this.results.addEventListener('click', (e) => {
       if (!(e.target instanceof Element)) return;
-      if (!e.target.closest('[data-search-toggle]')) return;
+      const toggle = e.target.closest('[data-search-toggle]');
+      if (!toggle) return;
 
+      const hadFocus = document.activeElement === toggle;
       this.expanded = !this.expanded;
       this.renderResults(this.currentMatches, this.currentKeywords);
+      if (hadFocus) this.results.querySelector<HTMLButtonElement>('[data-search-toggle]')!.focus();
     });
   }
 
@@ -142,16 +154,22 @@ class SearchModal {
   }
 
   private async search(query: string): Promise<void> {
+    const version = ++this.queryVersion;
     if (!query) {
       this.clearResults();
       return;
     }
 
     const config = getSearchConfig();
-    const data = await this.loadData();
-    const items = data ? this.itemsForCurrentLanguage(data, config) : null;
-    if (!items) return;
+    this.loadPromise ??= this.fetchSearchData(config.path);
+    const data = await this.loadPromise;
+    if (version !== this.queryVersion) return;
+    if (data === null) {
+      this.renderMessage('search-error', config.loadError);
+      return;
+    }
 
+    const items = this.itemsForCurrentLanguage(data, config);
     const keywords = this.keywordsFor(query);
     const matches = items
       .map((item) => ({ item, score: this.scoreItem(item, keywords) }))
@@ -170,23 +188,14 @@ class SearchModal {
     this.renderResults(matches, keywords);
   }
 
-  private loadData(): Promise<SearchItem[] | null> {
-    if (this.searchData) return Promise.resolve(this.searchData);
-    this.loadPromise ??= this.fetchSearchData();
-    return this.loadPromise;
-  }
-
-  private async fetchSearchData(): Promise<SearchItem[] | null> {
-    const config = getSearchConfig();
+  private async fetchSearchData(path: string): Promise<SearchItem[] | null> {
     try {
-      const response = await fetch(config.path);
+      const response = await fetch(path);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      this.searchData = await response.json() as SearchItem[];
-      return this.searchData;
+      return await response.json() as SearchItem[];
     } catch (err) {
       console.error('Search data load failed:', err);
       this.loadPromise = null;
-      this.renderMessage('search-error', config.loadError);
       return null;
     }
   }

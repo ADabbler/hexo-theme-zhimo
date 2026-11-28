@@ -35,8 +35,8 @@ function isNavActive(linkPath) {
       </a>
     </div>
 
-    <nav class="site-nav" aria-label="<%= __('accessibility.primary_nav') %>">
-      <ul class="nav-menu" id="primary-menu">
+    <nav class="site-nav" id="primary-menu" aria-label="<%= __('accessibility.primary_nav') %>">
+      <ul class="nav-menu">
         <% for (const [name, navPath] of menuEntries) {
           const isActive = isNavActive(navPath);
           const ariaCurrent = currentPath === normalize_route_path(url_for(navPath)) ? 'page' : 'location';

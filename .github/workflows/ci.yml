@@ -34,4 +34,6 @@ jobs:
       - run: pnpm run check
       - run: pnpm test
       - if: matrix.package
+        run: pnpm run check:fonts
+      - if: matrix.package
         run: pnpm run check:package

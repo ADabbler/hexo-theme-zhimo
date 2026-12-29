@@ -45,6 +45,7 @@
     "watch": "node tools/build.mjs --watch",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run typecheck && pnpm run build",
+    "check:fonts": "node tools/sync-serif-sc.mjs --check",
     "check:package": "node tools/verify-package.mjs",
     "test": "node tools/setup.test.cjs",
     "sync-serif-sc": "node tools/sync-serif-sc.mjs",

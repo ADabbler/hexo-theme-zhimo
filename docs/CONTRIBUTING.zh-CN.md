@@ -18,6 +18,7 @@ pnpm install
 | `pnpm run check` | 依次执行类型检查和构建。 |
 | `pnpm test` | 在隔离 Hexo 站点中验证初始化、已有文件保留、冲突检测与站点检查。 |
 | `pnpm run check:package` | 校验发布包内容。 |
+| `pnpm run check:fonts` | 校验入库的中文衬线字体文件是否与已安装的字体包一致。 |
 | `pnpm run sync-serif-sc` | 重新生成中文衬线字体切片。 |
 
 预览主题改动需要接入一个 Hexo 站点。用 `link:` 依赖、`npm link` 或 `themes/zhimo` 目录链接把本仓库接入站点，再在站点配置里设 `theme: zhimo`。
@@ -58,13 +59,14 @@ pnpm install
 - 发布内容由 `package.json` 的 `files` 白名单决定，新增运行时代码目录时要同步加入。
 - 颜色、字号、间距与圆角取自 `_app/styles/tokens.css`，不在组件里写死。
 
-静态字体 CSS 与字体文件需要入库。更新中文衬线切片时运行 `pnpm run sync-serif-sc`，脚本会下载固定版本的 WASM 切分器并校验 SHA-256。生成的 CSS、字体及相邻许可证文件应一起审查。
+静态字体 CSS 与字体文件需要入库。运行 `pnpm run sync-serif-sc` 重新生成，并将 CSS、字体文件与相邻许可证一起提交。`pnpm run check:fonts` 校验这些文件是否与已安装的字体包一致。
 
 ## 验证与打包
 
 ```sh
 pnpm run check
 pnpm test
+pnpm run check:fonts
 pnpm run check:package
 ```
 

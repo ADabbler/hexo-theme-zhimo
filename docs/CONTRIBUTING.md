@@ -18,6 +18,7 @@ pnpm install
 | `pnpm run check` | Run type checking and build. |
 | `pnpm test` | Test initialization, preservation of existing files, conflict detection and site checks in isolated Hexo sites. |
 | `pnpm run check:package` | Verify the contents of the published package. |
+| `pnpm run check:fonts` | Check that tracked Chinese serif files match the installed font package. |
 | `pnpm run sync-serif-sc` | Regenerate Chinese serif font subsets. |
 
 Preview theme changes in a Hexo site. Link this repository into the site with a `link:` dependency, `npm link` or a directory link at `themes/zhimo`, then set `theme: zhimo` in the site configuration.
@@ -58,13 +59,14 @@ Server-side modules use CommonJS JavaScript. Browser TypeScript is built as ESM.
 - The published package contains what the `files` whitelist in `package.json` lists, so add new runtime code directories to it.
 - Take colors, font sizes, spacing and radii from `_app/styles/tokens.css` instead of hard-coding them in components.
 
-Static font CSS and font files are tracked. To update the Chinese serif subsets, run `pnpm run sync-serif-sc`, which downloads the pinned WASM splitter and verifies its SHA-256. Review the generated CSS, fonts and adjacent license files together.
+Static font CSS and font files are tracked. Run `pnpm run sync-serif-sc` to regenerate them and commit the CSS, font files and adjacent license together. `pnpm run check:fonts` checks that they match the installed font package.
 
 ## Validation and packaging
 
 ```sh
 pnpm run check
 pnpm test
+pnpm run check:fonts
 pnpm run check:package
 ```
 

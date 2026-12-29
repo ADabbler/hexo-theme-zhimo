@@ -28,8 +28,8 @@ importers:
         version: 4.0.0
     devDependencies:
       '@fontsource/noto-serif-sc':
-        specifier: 5.3.2
-        version: 5.3.2
+        specifier: 6.0.0
+        version: 6.0.0
       cn-font-split:
         specifier: 8.0.0
         version: 8.0.0
@@ -236,8 +236,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/noto-serif-sc@5.3.2':
-    resolution: {integrity: sha512-GuZLZldJB/EcFzseWfESEhXlEFzYAArysSylwrrzYSQHnNLSsiSrydyoLRo2FrBJq8VI/BaGZa8TyQzrxVkDwA==}
+  '@fontsource/noto-serif-sc@6.0.0':
+    resolution: {integrity: sha512-LnJ1p2n2L/aalMnI1Ji7oh8tfA5jPgM18FGMsr0L3ipd+bRjpz78PJ7+/LCc3DdD6b6kwPRUUlt1j/aLBVZ5jQ==}
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
@@ -988,7 +988,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/noto-serif-sc@5.3.2': {}
+  '@fontsource/noto-serif-sc@6.0.0': {}
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true

@@ -25,4 +25,4 @@ Operating constraints for this repository. Sources of truth:
 
 ## Verification
 
-Commands and validation steps are in `docs/CONTRIBUTING.md`. Run `pnpm run check` and `pnpm run check:package` before finishing; for end-to-end verification run `hexo generate` in a Hexo site that loads this theme and inspect the rendered pages and the fingerprinted assets.
+Commands and validation steps are in `docs/CONTRIBUTING.md`. Run `pnpm run check`, `pnpm run check:fonts` and `pnpm run check:package` before finishing; for end-to-end verification run `hexo generate` in a Hexo site that loads this theme and inspect the rendered pages and the fingerprinted assets.

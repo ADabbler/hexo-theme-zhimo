@@ -731,9 +731,8 @@ packages:
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
-  nunjucks@3.2.4:
-    resolution: {integrity: sha512-26XRV6BhkgK0VOxfbU5cQI+ICFUtMLixv1noZn1tGU38kQH5A5nmmbk/O45xdyBhD1esk47nKrY0mvQpZIhRjQ==}
-    engines: {node: '>= 6.9.0'}
+  nunjucks@3.2.5:
+    resolution: {integrity: sha512-VdLtjCagwDbB+oefi2YJr66sEwMsYIsamnNivhg2W7ZsIYh2K4XHe/Og7RFJDORvZ7p6fZMuJ0XEz1hD8CwwMw==}
     hasBin: true
     peerDependencies:
       chokidar: ^3.3.0
@@ -1372,7 +1371,7 @@ snapshots:
       moize: 6.1.7
       moment: 2.31.0
       moment-timezone: 0.5.48
-      nunjucks: 3.2.4(chokidar@3.6.0)
+      nunjucks: 3.2.5(chokidar@3.6.0)
       picocolors: 1.1.1
       pretty-hrtime: 1.0.3
       strip-ansi: 7.2.0
@@ -1496,7 +1495,7 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nunjucks@3.2.4(chokidar@3.6.0):
+  nunjucks@3.2.5(chokidar@3.6.0):
     dependencies:
       a-sync-waterfall: 1.0.1
       asap: 2.0.6
